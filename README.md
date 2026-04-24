@@ -1,103 +1,63 @@
-# 🖐️ Hand Gesture Volume & Mouse Controller
+<h1 align="center">🖐️ Hand Gesture Volume & Mouse Controller</h1>
 
-Control your Windows system volume and mouse cursor in real-time using nothing but your hand and a webcam.
+<p align="center">
+  <a href="https://github.com/aloyzero/hand-gestures-/stargazers"><img src="https://img.shields.io/github/stars/aloyzero/hand-gestures-?style=for-the-badge&color=fbbc05" alt="Stars"></a>
+  <a href="https://github.com/aloyzero/hand-gestures-/network/members"><img src="https://img.shields.io/github/forks/aloyzero/hand-gestures-?style=for-the-badge&color=ea4335" alt="Forks"></a>
+  <a href="https://github.com/aloyzero/hand-gestures-/blob/main/LICENSE"><img src="https://img.shields.io/github/license/aloyzero/hand-gestures-?style=for-the-badge&color=8e44ad" alt="License"></a>
+</p>
+
+<p align="center">
+  <strong>An intuitive, AI-powered system to control Windows volume and mouse navigation using real-time computer vision.</strong>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/OS-Windows-0078d7?style=for-the-badge&logo=windows&logoColor=white" />
+  <img src="https://img.shields.io/badge/Python-3.9+-3776ab?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/MediaPipe-00a8cc?style=for-the-badge&logo=google&logoColor=white" />
+  <img src="https://img.shields.io/badge/OpenCV-5c3ee8?style=for-the-badge&logo=opencv&logoColor=white" />
+</p>
 
 ---
 
-## ✨ Features
+## 📖 Overview
 
-| Feature | Detail |
-|---|---|
-| **Dual Modes** | Toggle between **Volume Mode** and **Cursor Mode** with `C` |
-| **Volume Control** | Move thumb ↔ index finger apart/together to set volume |
-| **Mouse Control** | Point with index finger to move cursor, pinch to left-click |
-| **Fist to Mute** | Close your hand to toggle mute (Volume mode) |
-| **Smooth animation** | Gestures are interpolated for a natural, jitter-free feel |
-| **HUD overlay** | Live gradient volume bar, mode badges, cursor visuals, FPS |
-| **Keyboard shortcuts** | `C` to toggle mode, `M` to mute, `Q` / `Esc` to quit |
+This project transforms a standard webcam into a sophisticated input device. By leveraging **Google's MediaPipe** for hand landmark detection and the **Windows Core Audio API**, it allows users to bridge the gap between physical gestures and digital actions. Whether you're presenting, watching media, or improving accessibility, this tool provides a touchless interface for system control.
 
----
-
-## 🚀 Quick Start
-
-### 1. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-*(Note: Requires Windows, as it uses the `pycaw` API for system audio. We also use `mediapipe` for hand tracking, `opencv-python` for the UI, and `pyautogui` for mouse control).*
-
-### 2. Run the application
-
-```bash
-python main.py
-```
-
-A window will open showing your webcam feed with the HUD overlay.
+### 📦 Key Features
+- **Hybrid Control:** Toggle between specialized Volume and Cursor modes.
+- **Adaptive HUD:** Real-time visual feedback with gradient volume bars and mode indicators.
+- **Smoothing Algorithms:** Uses linear interpolation to eliminate cursor jitter for professional-grade precision.
+- **Natural Interaction:** Supports intuitive gestures like pinching for volume and pointing for navigation.
 
 ---
 
 ## 🤌 Gesture Reference
 
-### Volume Mode (Default)
-| Gesture | Action |
-|---|---|
-| Pinch narrow (thumb & index close) | Volume → 0% |
-| Spread wide (thumb & index far) | Volume → 100% |
-| Smooth pinch/spread | Continuously adjusts volume |
-| Fist (all fingers folded) | Toggle mute / unmute |
+### 🔊 Volume Mode
+| Action | Gesture |
+| :--- | :--- |
+| **Adjust Volume** | Pinch/Spread (Thumb & Index) |
+| **Mute/Unmute** | Full Fist |
+| **Switch Mode** | Press `C` on Keyboard |
 
-### Cursor Mode (Press `C` to toggle)
-| Gesture | Action |
-|---|---|
-| Point Index Finger Up | Move the mouse cursor smoothly |
-| Double Air Tap (rapidly bend index twice) | Local Left-click |
-| Pinch (Thumb & Index close) | Fallback Left-click |
-
-### Keyboard Shortcuts
-| Key | Action |
-|---|---|
-| `C` / `V` | Toggle between Cursor and Volume modes |
-| `M` | Toggle mute |
-| `Q` / `Esc` | Quit the application |
+### 🖱️ Cursor Mode
+| Action | Gesture |
+| :--- | :--- |
+| **Move Mouse** | Point Index Finger |
+| **Left Click** | Double Air-Tap (Bend Index) |
+| **Alternative Click** | Thumb & Index Pinch |
 
 ---
 
-## ⚙️ Configuration
+## 🚀 Installation & Setup
 
-Edit the constants at the top of `main.py` to tune the app:
+### Prerequisites
+- **Operating System:** Windows 10 or 11
+- **Hardware:** Integrated or USB Webcam
+- **Environment:** Python 3.9 or higher
 
-| Constant | Default | Description |
-|---|---|---|
-| `CAMERA_INDEX` | `0` | Camera device index |
-| `PINCH_MIN_PX` | `25` | Pixel distance = 0% volume |
-| `PINCH_MAX_PX` | `230` | Pixel distance = 100% volume |
-| `VOLUME_SMOOTHING` | `0.12` | Response smoothing (0=instant, 1=frozen) |
-| `MUTE_DEBOUNCE_S` | `1.2` | Seconds between mute toggle actions |
-| `MODE_DEBOUNCE_S` | `0.6` | Seconds between mode toggling |
-
----
-
-## 📁 File Structure
-
-```
-volume/
-├── main.py              # Entry point & main loop, key handling
-├── hand_tracker.py      # MediaPipe Tasks API hand tracking + gesture logic
-├── mouse_controller.py  # Mouse movement (pyautogui) & smoothing
-├── volume_controller.py # Windows Core Audio API (pycaw)
-├── ui_renderer.py       # OpenCV HUD overlay renderer (dual mode)
-├── hand_landmarker.task # Local ML model for MediaPipe
-├── requirements.txt     # Python dependencies
-└── README.md            # This file
-```
-
----
-
-## 🛠️ Requirements
-
-- **Python** 3.9+
-- **Windows** (pycaw is Windows-only)
-- **Webcam**
-- Good lighting for reliable hand detection
+### Step-by-Step Installation
+1. **Clone the Repository:**
+   ```bash
+   git clone [https://github.com/aloyzero/hand-gestures-.git](https://github.com/aloyzero/hand-gestures-.git)
+   cd hand-gestures-
